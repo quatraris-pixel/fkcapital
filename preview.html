@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crypto Platform — Aperçu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            success: '#0ECB81',
+            danger: '#F6465D',
+            warning: '#F0B90B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0b0e11; color: #eaecef; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: #12161c; border: 1px solid #1e2329; }
+    .sidebar { background: #12161c; border-right: 1px solid #1e2329; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #2b3139; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="sidebar fixed left-0 top-0 z-40 flex h-screen w-56 flex-col">
+      <div class="flex h-14 items-center gap-2 border-b border-[#1e2329] px-5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-warning text-black font-bold text-sm">CP</div>
+        <span class="font-semibold text-sm">Crypto Platform</span>
+      </div>
+      <nav class="flex-1 space-y-0.5 p-3 text-sm">
+        <a href="#dashboard" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 bg-warning/10 text-warning font-medium" data-page="dashboard">Tableau de bord</a>
+        <a href="#markets" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 hover:bg-[#1e2329] hover:text-white" data-page="markets">Marchés</a>
+        <a href="#trade" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 hover:bg-[#1e2329] hover:text-white" data-page="trade">Trader</a>
+        <a href="#launchpad" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 hover:bg-[#1e2329] hover:text-white" data-page="launchpad">Launchpad</a>
+        <a href="#wallet" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 hover:bg-[#1e2329] hover:text-white" data-page="wallet">Portefeuille</a>
+      </nav>
+      <div class="border-t border-[#1e2329] p-4">
+        <div class="rounded-lg bg-[#1e2329] px-3 py-2 text-xs text-gray-400">Mode : Simulation</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="ml-56 flex-1">
+      <header class="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#1e2329] bg-[#0b0e11]/80 px-6 backdrop-blur">
+        <input type="text" placeholder="Rechercher une crypto..." class="h-9 w-64 rounded-lg border border-[#1e2329] bg-[#12161c] px-3 text-sm outline-none focus:border-warning" />
+        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-warning text-black text-sm font-bold">U</div>
+      </header>
+
+      <main class="p-6">
+        <!-- Dashboard -->
+        <section id="page-dashboard">
+          <h1 class="text-2xl font-bold mb-1">Tableau de bord</h1>
+          <p class="text-gray-400 text-sm mb-6">Vue d’ensemble des marchés — données réelles CoinGecko</p>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6" id="stats">
+            <div class="card rounded-xl p-5"><div class="text-xs text-gray-400">Capitalisation</div><div class="text-xl font-semibold mt-1" id="stat-mcap">—</div></div>
+            <div class="card rounded-xl p-5"><div class="text-xs text-gray-400">Volume 24h</div><div class="text-xl font-semibold mt-1" id="stat-vol">—</div></div>
+            <div class="card rounded-xl p-5"><div class="text-xs text-gray-400">Dominance BTC</div><div class="text-xl font-semibold mt-1" id="stat-btc">—</div></div>
+            <div class="card rounded-xl p-5"><div class="text-xs text-gray-400">Mode</div><div class="text-xl font-semibold mt-1 text-warning">Simulation</div></div>
+          </div>
+          <div class="card rounded-xl p-5 overflow-x-auto">
+            <h2 class="font-semibold mb-4">Top cryptomonnaies</h2>
+            <table class="w-full text-sm" id="markets-table">
+              <thead>
+                <tr class="text-left text-gray-400 border-b border-[#1e2329]">
+                  <th class="pb-3 pr-2">#</th>
+                  <th class="pb-3 pr-2">Nom</th>
+                  <th class="pb-3 pr-2 text-right">Prix</th>
+                  <th class="pb-3 pr-2 text-right">24h %</th>
+                  <th class="pb-3 pr-2 text-right">Volume</th>
+                  <th class="pb-3 text-right">Cap.</th>
+                </tr>
+              </thead>
+              <tbody id="markets-body">
+                <tr><td colspan="6" class="py-8 text-center text-gray-500">Chargement des marchés...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Trade (hidden by default) -->
+        <section id="page-trade" class="hidden">
+          <h1 class="text-2xl font-bold mb-1">Trader BTC/USDT</h1>
+          <p class="text-sm text-warning mb-6">Mode Simulation — aucun argent réel</p>
+          <div class="grid lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 card rounded-xl p-6 min-h-[360px] flex items-center justify-center text-gray-500">
+              Graphique (TradingView) — à brancher dans l’app Next.js
+            </div>
+            <div class="card rounded-xl p-5">
+              <div class="flex rounded-lg bg-[#1e2329] p-1 mb-4">
+                <button class="flex-1 rounded-md py-2 text-sm font-semibold bg-success text-white">Acheter</button>
+                <button class="flex-1 rounded-md py-2 text-sm font-semibold text-gray-400">Vendre</button>
+              </div>
+              <label class="text-xs text-gray-400">Prix (USDT)</label>
+              <input type="number" value="98000" class="w-full mt-1 mb-3 rounded-lg border border-[#1e2329] bg-[#0b0e11] px-3 py-2.5 text-sm" />
+              <label class="text-xs text-gray-400">Quantité (BTC)</label>
+              <input type="number" placeholder="0.00" class="w-full mt-1 mb-4 rounded-lg border border-[#1e2329] bg-[#0b0e11] px-3 py-2.5 text-sm" />
+              <button class="w-full rounded-lg bg-success py-3 text-sm font-semibold text-white">Acheter BTC (Simulation)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Launchpad -->
+        <section id="page-launchpad" class="hidden">
+          <h1 class="text-2xl font-bold mb-1">Meme Coin Launchpad</h1>
+          <p class="text-gray-400 text-sm mb-6">Création de tokens — déploiement testnet uniquement</p>
+          <div class="card rounded-xl p-6 max-w-xl">
+            <div class="grid gap-3">
+              <div>
+                <label class="text-xs text-gray-400">Nom</label>
+                <input placeholder="Mon Meme Coin" class="w-full mt-1 rounded-lg border border-[#1e2329] bg-[#0b0e11] px-3 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-gray-400">Symbole</label>
+                <input placeholder="MEME" class="w-full mt-1 rounded-lg border border-[#1e2329] bg-[#0b0e11] px-3 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-gray-400">Supply</label>
+                <input value="1000000000" class="w-full mt-1 rounded-lg border border-[#1e2329] bg-[#0b0e11] px-3 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-gray-400">Chaîne</label>
+                <select class="w-full mt-1 rounded-lg border border-[#1e2329] bg-[#0b0e11] px-3 py-2.5 text-sm">
+                  <option>Base (Testnet)</option>
+                  <option>Ethereum (Sepolia)</option>
+                  <option>Solana (Devnet)</option>
+                </select>
+              </div>
+              <button class="mt-2 rounded-lg bg-warning py-3 text-sm font-semibold text-black">Créer le projet (Testnet)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Wallet -->
+        <section id="page-wallet" class="hidden">
+          <h1 class="text-2xl font-bold mb-1">Portefeuille</h1>
+          <p class="text-gray-400 text-sm mb-6">Soldes de démonstration (simulation)</p>
+          <div class="card rounded-xl p-6 mb-4">
+            <div class="text-xs text-gray-400">Valeur totale</div>
+            <div class="text-3xl font-bold mt-1">$38,385</div>
+            <p class="text-xs text-warning mt-3">Dépôts / retraits réels désactivés jusqu’à la phase 7</p>
+          </div>
+          <div class="card rounded-xl overflow-hidden">
+            <table class="w-full text-sm">
+              <thead><tr class="text-left text-gray-400 border-b border-[#1e2329]">
+                <th class="p-4">Actif</th><th class="p-4 text-right">Quantité</th><th class="p-4 text-right">Valeur</th>
+              </tr></thead>
+              <tbody>
+                <tr class="border-b border-[#1e2329]/50"><td class="p-4 font-medium">BTC</td><td class="p-4 text-right font-mono">0.15</td><td class="p-4 text-right">$14,735</td></tr>
+                <tr class="border-b border-[#1e2329]/50"><td class="p-4 font-medium">ETH</td><td class="p-4 text-right font-mono">2.5</td><td class="p-4 text-right">$8,750</td></tr>
+                <tr class="border-b border-[#1e2329]/50"><td class="p-4 font-medium">SOL</td><td class="p-4 text-right font-mono">45</td><td class="p-4 text-right">$9,900</td></tr>
+                <tr><td class="p-4 font-medium">USDT</td><td class="p-4 text-right font-mono">5,000</td><td class="p-4 text-right">$5,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function fmt(n) {
+      if (n >= 1e12) return '$' + (n/1e12).toFixed(2) + 'T';
+      if (n >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '$' + (n/1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n/1e3).toFixed(2) + 'K';
+      if (n < 0.01) return '$' + n.toFixed(6);
+      return '$' + n.toFixed(2);
+    }
+    function pct(n) {
+      const s = n >= 0 ? '+' : '';
+      return s + n.toFixed(2) + '%';
+    }
+
+    async function loadMarkets() {
+      try {
+        const [globalRes, marketsRes] = await Promise.all([
+          fetch('https://api.coingecko.com/api/v3/global'),
+          fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=25&page=1&sparkline=false&price_change_percentage=24h')
+        ]);
+        const global = await globalRes.json();
+        const markets = await marketsRes.json();
+        document.getElementById('stat-mcap').textContent = fmt(global.data.total_market_cap.usd);
+        document.getElementById('stat-vol').textContent = fmt(global.data.total_volume.usd);
+        document.getElementById('stat-btc').textContent = global.data.market_cap_percentage.btc.toFixed(1) + '%';
+
+        const tbody = document.getElementById('markets-body');
+        tbody.innerHTML = markets.map((c, i) => `
+          <tr class="border-b border-[#1e2329]/50 hover:bg-[#1e2329]/40">
+            <td class="py-3 pr-2 text-gray-500">${i+1}</td>
+            <td class="py-3 pr-2">
+              <div class="flex items-center gap-2">
+                <img src="${c.image}" width="24" height="24" class="rounded-full" alt="" />
+                <div><div class="font-medium">${c.symbol.toUpperCase()}</div><div class="text-xs text-gray-500">${c.name}</div></div>
+              </div>
+            </td>
+            <td class="py-3 pr-2 text-right font-medium">${fmt(c.current_price)}</td>
+            <td class="py-3 pr-2 text-right font-medium ${c.price_change_percentage_24h >= 0 ? 'text-success' : 'text-danger'}">${pct(c.price_change_percentage_24h || 0)}</td>
+            <td class="py-3 pr-2 text-right text-gray-400">${fmt(c.total_volume)}</td>
+            <td class="py-3 text-right text-gray-400">${fmt(c.market_cap)}</td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        document.getElementById('markets-body').innerHTML = '<tr><td colspan="6" class="py-8 text-center text-danger">Erreur de chargement des marchés</td></tr>';
+      }
+    }
+
+    // Navigation
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = el.dataset.page;
+        document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+        const target = document.getElementById('page-' + page) || document.getElementById('page-dashboard');
+        target.classList.remove('hidden');
+        document.querySelectorAll('.nav-item').forEach(n => {
+          n.classList.remove('bg-warning/10', 'text-warning', 'font-medium');
+          n.classList.add('text-gray-400');
+        });
+        el.classList.add('bg-warning/10', 'text-warning', 'font-medium');
+        el.classList.remove('text-gray-400');
+      });
+    });
+
+    loadMarkets();
+    setInterval(loadMarkets, 60000);
+  </script>
+</body>
+</html>
