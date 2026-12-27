@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  passwordHash  String
+  fullName      String?
+  createdAt     DateTime @default(now())
+  kycStatus     String   @default("none") // none | pending | approved | rejected
+  kycProvider   String?
+  kycRef        String?
+  mode          String   @default("SIMULATION") // SIMULATION | TESTNET | LIVE
+  balances      Balance[]
+  orders        Order[]
+  deposits      Deposit[]
+}
+
+model Balance {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  symbol    String
+  amount    Float  @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, symbol])
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  symbol    String
+  side      String
+  type      String
+  price     Float
+  quantity  Float
+  status    String   @default("OPEN")
+  fee       Float    @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Deposit {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  amount    Float
+  currency  String
+  method    String
+  status    String   @default("pending")
+  stripeId  String?
+  createdAt DateTime @default(now())
+}

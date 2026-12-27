@@ -1,0 +1,34 @@
+FKCapital
+=========
+
+Lancer le site :
+  cd apps/web
+  npm install
+  npm run dev
+  → http://localhost:3000
+
+E-MAILS RÉELS (Gmail, Hotmail, Outlook…)
+-----------------------------------------
+Aucun formulaire de clé dans l’interface.
+
+Une seule configuration serveur (gratuite) :
+
+1. Allez sur https://resend.com → créer un compte (gratuit)
+2. API Keys → Create API Key → copier re_...
+3. Dans apps/web/, créez le fichier .env.local :
+
+RESEND_API_KEY=re_votre_cle
+EMAIL_FROM=FKCapital <onboarding@resend.dev>
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+4. Redémarrez : npm run dev
+
+Ensuite :
+- inscription → vrai mail de confirmation
+- mot de passe oublié → vrai mail avec lien
+
+Sans .env.local, le site marche mais les mails restent en mode secours
+(lien affiché à l’écran). Impossible d’envoyer vers Gmail sans un
+fournisseur e-mail (règle anti-spam d’Internet).
+
+Argent réel : désactivé tant que licences / conformité non en place.

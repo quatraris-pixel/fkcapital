@@ -1,0 +1,14 @@
+{
+  "name": "@crypto-platform/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo \"Lancez d'abord le web (apps/web) puis: tauri dev\"",
+    "tauri": "tauri",
+    "build": "tauri build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

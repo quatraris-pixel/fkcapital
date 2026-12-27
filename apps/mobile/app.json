@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Crypto Platform",
+    "slug": "crypto-platform",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "cryptoplatform",
+    "userInterfaceStyle": "dark",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cryptoplatform.app"
+    },
+    "android": {
+      "package": "com.cryptoplatform.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0b0e11"
+      }
+    }
+  }
+}
